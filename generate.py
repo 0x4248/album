@@ -19,6 +19,7 @@ THUMB_MAX_SIZE = (640, 640)
 THUMB_QUALITY = 90
 YOUTUBE_VIDEO_IDS = [
     "2wqL2ur75es",
+    "g30lIto4JCM",
 ]
 
 
