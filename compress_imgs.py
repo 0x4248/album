@@ -32,7 +32,6 @@ def human_kb(num_bytes: int) -> str:
 
 
 def normalize_image(img: Image.Image) -> Image.Image:
-    img = ImageOps.exif_transpose(img)
     if img.mode in ("RGB", "L"):
         return img.convert("RGB") if img.mode == "L" else img
 
@@ -157,9 +156,8 @@ def process_image(
     try:
         with Image.open(path) as img:
             icc_profile = img.info.get("icc_profile")
+            img = ImageOps.exif_transpose(img)   # rotates pixels and removes the orientation tag
             exif = img.getexif()
-            if exif:
-                exif[EXIF_ORIENTATION_TAG] = 1
             exif_bytes = exif.tobytes() if exif else None
             img = normalize_image(img)
 
